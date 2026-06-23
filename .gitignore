@@ -1,0 +1,148 @@
+# ==================================================
+# OS Files
+# ==================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================================================
+# Python
+# ==================================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+virtualenv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Type checking
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# ==================================================
+# Node.js / React
+# ==================================================
+node_modules/
+
+# Build outputs
+.next/
+.nuxt/
+dist/
+build/
+
+# Package manager caches
+.npm/
+.pnpm-store/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# ==================================================
+# Go
+# ==================================================
+bin/
+pkg/
+
+# Test coverage
+coverage.out
+
+# Go workspace
+go.work.sum
+
+# ==================================================
+# C / C++
+# ==================================================
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+compile_commands.json
+
+# Make
+Makefile
+makedep*
+
+# ==================================================
+# Rust
+# ==================================================
+target/
+
+# ==================================================
+# Java
+# ==================================================
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+build/
+
+# ==================================================
+# IDEs
+# ==================================================
+.vscode/
+.idea/
+
+# Vim
+*.swp
+*.swo
+
+# ==================================================
+# Archives
+# ==================================================
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+
+# ==================================================
+# Temporary files
+# ==================================================
+tmp/
+temp/
+.cache/
+
+# ==================================================
+# Secrets
+# ==================================================
+.env
+.env.*
+*.pem
+*.key
+*.crt
+secrets.json
+credentials.json

@@ -1,0 +1,2 @@
+- typedef: type alias; #define: copy-paste code
+- static: using it the function or variable will only have scope inside the .c file only, __attribute__((visibility("hidden"))) allows it to be visible to other visible in the meantime not exporting it as part of public API

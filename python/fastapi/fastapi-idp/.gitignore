@@ -1,0 +1,10 @@
+.env
+keys/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+*.egg-info/
+.venv/
+node_modules/
+login-ui/dist/

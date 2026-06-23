@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0d0d0d;
+      --ink2:     #444;
+      --ink3:     #888;
+      --surface:  #f7f6f2;
+      --card:     #ffffff;
+      --border:   #e2e0d8;
+      --accent:   #1a1a1a;
+      --accent-h: #333;
+      --mono:     'DM Mono', monospace;
+      --sans:     'DM Sans', sans-serif;
+      --err:      #c0392b;
+      --ok:       #27ae60;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--surface);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    /* Subtle grid texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      width: 100%;
+      max-width: 400px;
+      padding: 2.5rem;
+      box-shadow: 4px 4px 0 var(--border);
+      animation: rise 0.3s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Monogram / logo mark */
+    .mark {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--ink3);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mark::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+    }
+
+    h1 {
+      font-family: var(--sans);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--ink3);
+      margin-bottom: 1.8rem;
+      font-family: var(--mono);
+    }
+
+    .field { margin-bottom: 1rem; }
+    label {
+      display: block;
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--ink2);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    input:focus {
+      border-color: var(--ink);
+      background: #fff;
+    }
+    input::placeholder { color: var(--ink3); }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-h); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      margin-top: 0.6rem;
+    }
+    .btn.secondary:hover:not(:disabled) { border-color: var(--ink); }
+    .btn.danger {
+      background: transparent;
+      color: var(--err);
+      border: 1px solid #f0c0bb;
+      margin-top: 0.6rem;
+    }
+
+    .error {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--err);
+      margin-top: 0.8rem;
+      padding: 0.5rem 0.7rem;
+      background: #fdf0ee;
+      border-left: 2px solid var(--err);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.2rem 0;
+      color: var(--ink3);
+      font-size: 0.72rem;
+      font-family: var(--mono);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Consent-specific */
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 1.4rem;
+    }
+    .app-icon {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .app-name { font-weight: 500; font-size: 0.9rem; color: var(--ink); }
+    .app-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--ink3); }
+
+    .scopes {
+      margin-bottom: 1.4rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+    .scopes-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink3);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .scope-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+      font-size: 0.84rem;
+      color: var(--ink2);
+    }
+    .scope-item::before {
+      content: '→';
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink3);
+    }
+
+    .toggle-link {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--mono); font-size: 0.76rem;
+      color: var(--ink3); text-decoration: underline;
+      text-underline-offset: 3px; display: block;
+      margin-top: 1rem; text-align: center;
+    }
+    .toggle-link:hover { color: var(--ink); }
+
+    .spinner {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="card" id="app"></div>
+
+<script>
+const IDP_BASE = 'http://localhost:8000';
+
+// ── URL helpers ───────────────────────────────────────────────────────────────
+const params = new URLSearchParams(location.search);
+const sessionId  = params.get('session_id') || '';
+const clientName = params.get('client_name') || 'An application';
+const scope      = params.get('scope') || 'profile email';
+const isConsent  = location.pathname.includes('consent');
+
+// ── Minimal reactive renderer ─────────────────────────────────────────────────
+let state = {
+  view: isConsent ? 'consent' : 'login',  // login | register | consent
+  loading: false,
+  error: '',
+};
+
+function setState(patch) {
+  state = { ...state, ...patch };
+  render();
+}
+
+function render() {
+  const el = document.getElementById('app');
+  if (state.view === 'consent') el.innerHTML = renderConsent();
+  else el.innerHTML = renderLogin();
+  attachHandlers();
+}
+
+// ── Login / Register view ─────────────────────────────────────────────────────
+function renderLogin() {
+  const isReg = state.view === 'register';
+  const title = isReg ? 'Create account' : 'Sign in';
+  const sub   = isReg ? 'to continue' : `to continue to ${clientName}`;
+  return `
+    <div class="mark">Identity provider</div>
+    <h1>${title}</h1>
+    <p class="subtitle">${sub}</p>
+    <form id="auth-form" novalidate>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="${isReg ? 'new-password' : 'current-password'}" required />
+      </div>
+      ${state.error ? `<div class="error">${state.error}</div>` : ''}
+      <button class="btn" type="submit" ${state.loading ? 'disabled' : ''}>
+        ${state.loading ? '<span class="spinner"></span>' : ''}
+        ${isReg ? 'Create account' : 'Continue'}
+      </button>
+    </form>
+    <div class="divider">${isReg ? 'or' : 'or'}</div>
+    <button class="toggle-link" id="toggle-view">
+      ${isReg ? '← Back to sign in' : 'No account? Create one'}
+    </button>
+  `;
+}
+
+// ── Consent view ──────────────────────────────────────────────────────────────
+function renderConsent() {
+  const scopes = scope.split(' ').filter(Boolean);
+  const scopeLabels = {
+    profile: 'Read your basic profile information',
+    email:   'See your email address',
+    openid:  'Verify your identity',
+    'mcp:tools':  'Call tools on your behalf via MCP',
+    'mcp:admin':  'Admin access to your MCP server',
+  };
+  return `
+    <div class="mark">Identity provider</div>
+    <h1>Allow access?</h1>
+    <p class="subtitle" style="margin-bottom:1.4rem">review before continuing</p>
+    <div class="app-info">
+      <div class="app-icon">${clientName.slice(0,2).toUpperCase()}</div>
+      <div>
+        <div class="app-name">${clientName}</div>
+        <div class="app-meta">is requesting access</div>
+      </div>
+    </div>
+    <div class="scopes">
+      <div class="scopes-label">Permissions requested</div>
+      ${scopes.map(s => `
+        <div class="scope-item">${scopeLabels[s] || s}</div>
+      `).join('')}
+    </div>
+    ${state.error ? `<div class="error">${state.error}</div>` : ''}
+    <button class="btn" id="approve-btn" ${state.loading ? 'disabled' : ''}>
+      ${state.loading ? '<span class="spinner"></span>' : ''}
+      Allow access
+    </button>
+    <button class="btn danger" id="deny-btn" ${state.loading ? 'disabled' : ''}>
+      Deny
+    </button>
+  `;
+}
+
+// ── Event handlers ────────────────────────────────────────────────────────────
+function attachHandlers() {
+  document.getElementById('toggle-view')?.addEventListener('click', () =>
+    setState({ view: state.view === 'login' ? 'register' : 'login', error: '' })
+  );
+
+  document.getElementById('auth-form')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    if (!email || !password) return setState({ error: 'Both fields are required.' });
+
+    setState({ loading: true, error: '' });
+    const endpoint = state.view === 'register' ? '/auth/register' : '/auth/login';
+
+    try {
+      const res = await fetch(IDP_BASE + endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email, password, session_id: sessionId }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Authentication failed');
+
+      if (state.view === 'register') {
+        // After registration, switch to login
+        setState({ view: 'login', loading: false, error: '' });
+      } else {
+        // Redirect to consent
+        window.location.href = data.redirect_to;
+      }
+    } catch (err) {
+      setState({ loading: false, error: err.message });
+    }
+  });
+
+  document.getElementById('approve-btn')?.addEventListener('click', () => submitConsent(true));
+  document.getElementById('deny-btn')?.addEventListener('click', () => submitConsent(false));
+}
+
+async function submitConsent(approved) {
+  setState({ loading: true, error: '' });
+  try {
+    const res = await fetch(IDP_BASE + '/auth/consent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ session_id: sessionId, approved }),
+    });
+    if (res.redirected) {
+      window.location.href = res.url;
+      return;
+    }
+    // FastAPI returns 302; fetch follows it but in no-cors we need to handle manually
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || 'Something went wrong');
+  } catch (err) {
+    setState({ loading: false, error: err.message });
+  }
+}
+
+// Boot
+render();
+</script>
+</body>
+</html>

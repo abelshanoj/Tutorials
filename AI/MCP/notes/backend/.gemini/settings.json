@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "notes": {
+      "url": "https://fce7-202-141-47-117.ngrok-free.app/mcp",
+      "type": "http"
+    }
+  }
+}
